@@ -1,0 +1,33 @@
+ESPECE: code_espece, libelle
+APPARTENIR, 0N ESPECE, 11 ANIMAL
+ANIMAL: id_animal, nom, date_naissance, besoins
+CONCERNER, 0N RESERVATION, 0N ANIMAL
+NOUVELLE: id_nouvelle, message, photo_url, created_at
+
+ACCEPTER, 1N GARDIEN, 0N ESPECE
+POSSEDER, 0N UTILISATEUR, 11 ANIMAL
+:
+PUBLIER, 0N RESERVATION, 11 NOUVELLE
+AVIS: id_avis, note, commentaire, created_at
+
+GARDIEN: id_gardien, presentation, actif
+ETRE, 01 UTILISATEUR, 11 GARDIEN
+UTILISATEUR: id_utilisateur, name, email, password, phone, role, is_active, created_at, updated_at, last_login_at
+EFFECTUER, 0N UTILISATEUR, 01 RESERVATION
+DONNER, 01 RESERVATION, 11 AVIS
+
+ASSURER, 0N GARDIEN, 01 RESERVATION
+ENVOIE, 0N UTILISATEUR, 01 CONTACT
+OUVRE, 0N UTILISATEUR, 01 SESSION_UTILISATEUR
+RESERVATION: id_reservation, name, email, phone, animal, animal_type, preferred_date, notes, nb_jours, prix_total, status, created_at, updated_at
+CORRESPONDRE, 0N TARIF, 11 RESERVATION
+
+CONTACT: id_contact, name, email, subject, message, status, created_at, updated_at
+GENERE, 0N UTILISATEUR, 01 JOURNAL_ACTIVITE
+SESSION_UTILISATEUR: id_session, session_id, ip_address, user_agent, created_at, expires_at
+JOURNAL_ACTIVITE: id_journal, action, entity_type, entity_id, details, ip_address, user_agent, created_at
+TARIF: code_tarif, nom, prix, unite, forfait, description
+
+ABONNE_NEWSLETTER: id_abonne, email, is_active, created_at, updated_at
+VUE_PAGE: id_vue, path, query_string, ip_address, user_agent, referer, created_at
+PARAMETRE_ADMIN: id_parametre, setting_key, setting_value, updated_at
