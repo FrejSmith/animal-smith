@@ -1,0 +1,37 @@
+# Intégration continue : à chaque push et à chaque pull request,
+# GitHub vérifie le front (tests + build) et le back (syntaxe PHP).
+# Une pull request dont la CI échoue ne doit pas être fusionnée.
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  front:
+    name: Front Vue (tests + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm test          # tests unitaires Vitest
+      - run: npm run build     # le site doit se construire sans erreur
+
+  back:
+    name: API PHP (syntaxe)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+      - name: Vérifier la syntaxe de tous les fichiers PHP
+        run: find . -name "*.php" -not -path "./frontend/*" -print0 | xargs -0 -n1 php -l
