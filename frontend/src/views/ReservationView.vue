@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
-import { envoyerVersApi } from '../services/api.js'
+import { envoyerVersApi, chargerTarifs } from '../services/api.js'
+import { calculerPrix } from '../utils/prix.js'
 
 const tarifs = ref([])
 const nom = ref('')
@@ -15,38 +16,32 @@ const erreur = ref('') // message si les tarifs ne se chargent pas
 const erreurEnvoi = ref('') // message si l'API refuse ou ne répond pas
 const enCours = ref(false) // désactive le bouton pendant l'envoi
 const messageServeur = ref('') // message de confirmation renvoyé par l'API
+const prixConfirme = ref(null) // prix officiel recalculé par le serveur
 
 onMounted(async () => {
   try {
-    const reponse = await fetch('/data/tarifs.json')
-    if (!reponse.ok) throw new Error('Erreur HTTP ' + reponse.status)
-    tarifs.value = await reponse.json()
+    tarifs.value = await chargerTarifs() // depuis l'API (table tarifs), sinon fichier JSON
   } catch (e) {
     erreur.value = 'Impossible de charger les tarifs. Réessayez plus tard.'
   }
 })
 
-// Petit algorithme : le prix estimé se recalcule dès qu'une valeur change
+// Le prix estimé (indicatif) se recalcule dès qu'une valeur change.
+// La règle de calcul est dans utils/prix.js, testée avec Vitest.
 const prixEstime = computed(() => {
   const tarif = tarifs.value.find((t) => t.id === serviceId.value)
-  if (!tarif) return 0
-  if (tarif.id === 'weekend') return tarif.prix // forfait
-  if (!jours.value || jours.value < 1) return 0 // champ vide ou négatif
-  return tarif.prix * jours.value // visite ou jour de garde
+  return calculerPrix(tarif, jours.value)
 })
 
 async function envoyer() {
   // Sécurité en plus du "required" du navigateur
-  if (serviceId.value !== 'weekend' && (!jours.value || jours.value < 1)) return
+  if (serviceId.value !== 'weekend' && prixEstime.value === 0) return
 
   erreurEnvoi.value = ''
   enCours.value = true
 
-  // Le service et le prix sont ajoutés aux notes : la table "reservations" n'a pas encore de colonnes pour eux
-  const tarif = tarifs.value.find((t) => t.id === serviceId.value)
-  const resume = `Service : ${tarif ? tarif.nom : serviceId.value}`
-    + (serviceId.value !== 'weekend' ? ` - ${jours.value} jour(s)/visite(s)` : '')
-    + ` - prix estimé : ${prixEstime.value} €`
+  // On envoie seulement le service et le nombre de jours : JAMAIS le prix.
+  // Le prix affiché ici est indicatif ; le serveur le recalcule avec sa propre grille tarifaire.
 
   try {
     // POST vers api/reservation.php (noms des champs attendus par l'API PHP)
@@ -55,9 +50,12 @@ async function envoyer() {
       email: email.value.trim(),
       animal: animal.value.trim(),
       animal_type: typeAnimal.value,
-      notes: notes.value.trim() ? `${resume}\n${notes.value.trim()}` : resume,
+      notes: notes.value.trim(),
+      service: serviceId.value,
+      jours: serviceId.value !== 'weekend' ? jours.value : null,
     })
     messageServeur.value = resultat.message
+    prixConfirme.value = resultat.prix_total
     envoye.value = true
   } catch (e) {
     erreurEnvoi.value = e.message
@@ -76,7 +74,7 @@ async function envoyer() {
 
       <div v-if="envoye" role="status" class="succes">
         <p>{{ messageServeur }}</p>
-        <p>Prix estimé : {{ prixEstime }} €</p>
+        <p v-if="prixConfirme !== null">Prix confirmé par le serveur : {{ prixConfirme }} €</p>
       </div>
 
       <form v-else class="contact-form" @submit.prevent="envoyer">
@@ -116,7 +114,7 @@ async function envoyer() {
         </div>
 
         <!-- aria-live : le nouveau prix est annoncé par les lecteurs d'écran -->
-        <p class="prix-estime" aria-live="polite">Prix estimé : {{ prixEstime }} €</p>
+        <p class="prix-estime" aria-live="polite">Prix estimé : {{ prixEstime }} € (indicatif)</p>
         <p v-if="erreurEnvoi" role="alert" class="erreur full-width">{{ erreurEnvoi }}</p>
         <div class="actions-form">
           <button class="btn btn-primary" type="submit" :disabled="enCours">
