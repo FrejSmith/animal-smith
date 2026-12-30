@@ -20,7 +20,7 @@ ASSURER, 0N GARDIEN, 01 RESERVATION
 ENVOIE, 0N UTILISATEUR, 01 CONTACT
 OUVRE, 0N UTILISATEUR, 01 SESSION_UTILISATEUR
 RESERVATION: id_reservation, name, email, phone, animal, animal_type, preferred_date, notes, nb_jours, prix_total, status, created_at, updated_at
-CORRESPONDRE, 0N TARIF, 11 RESERVATION
+CORRESPONDRE, 0N TARIF, 01 RESERVATION
 
 CONTACT: id_contact, name, email, subject, message, status, created_at, updated_at
 GENERE, 0N UTILISATEUR, 01 JOURNAL_ACTIVITE
