@@ -1,15 +1,14 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
+import { chargerTarifs } from '../services/api.js'
 
 const tarifs = ref([])
 const erreur = ref('') // message si le chargement échoue
 
 onMounted(async () => {
   try {
-    const reponse = await fetch('/data/tarifs.json')
-    if (!reponse.ok) throw new Error('Erreur HTTP ' + reponse.status)
-    tarifs.value = await reponse.json()
+    tarifs.value = await chargerTarifs() // depuis l'API (table tarifs), sinon fichier JSON
   } catch (e) {
     erreur.value = 'Impossible de charger les tarifs. Réessayez plus tard.'
   }

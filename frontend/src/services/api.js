@@ -25,3 +25,19 @@ export async function envoyerVersApi(fichier, donnees) {
 
   return resultat
 }
+
+// Grille tarifaire : la source officielle est la table "tarifs" de la base, via l'API.
+// Si l'API ne répond pas (site vitrine en ligne sans serveur PHP), on affiche le fichier JSON.
+// Dans tous les cas, le prix final est recalculé par le serveur au moment de la réservation.
+export async function chargerTarifs() {
+  try {
+    const reponse = await fetch(`${BASE_URL}/api/tarifs.php`)
+    const resultat = await reponse.json()
+    if (!reponse.ok || !resultat.success) throw new Error()
+    return resultat.tarifs
+  } catch {
+    const secours = await fetch('/data/tarifs.json')
+    if (!secours.ok) throw new Error('Erreur HTTP ' + secours.status)
+    return await secours.json()
+  }
+}

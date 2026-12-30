@@ -24,6 +24,11 @@ $animal = trim((string) ($data['animal'] ?? ''));
 // Champs envoyés par le front Vue (facultatifs pour rester compatible avec l'ancien formulaire)
 $animalType = trim((string) ($data['animal_type'] ?? ''));
 $notes = trim((string) ($data['notes'] ?? ''));
+$service = trim((string) ($data['service'] ?? ''));
+$jours = $data['jours'] ?? null;
+
+// Le prix n'est JAMAIS repris du navigateur : il peut être modifié (DevTools, Postman...).
+// Le serveur lit le tarif officiel dans la table "tarifs" et recalcule le prix lui-même.
 
 if ($name === '' || $email === '' || $animal === '') {
     respond([
@@ -49,10 +54,34 @@ if (!in_array($animalType, $typesAutorises, true)) {
 
 try {
     $pdo = getDbConnection();
+
+    $prixTotal = null;
+    $nbJours = null;
+    if ($service !== '') {
+        // Le tarif vient de la base : un service inconnu est refusé
+        $stmtTarif = $pdo->prepare('SELECT prix, forfait FROM tarifs WHERE code = :code');
+        $stmtTarif->execute([':code' => $service]);
+        $tarif = $stmtTarif->fetch();
+        if (!$tarif) {
+            respond(['success' => false, 'message' => 'Service inconnu.'], 400);
+        }
+
+        if ((int) $tarif['forfait'] === 1) {
+            $prixTotal = (float) $tarif['prix']; // forfait : le nombre de jours n'est pas pris en compte
+        } else {
+            // Entier entre 1 et 60 : refuse les quantités négatives, nulles, décimales ou énormes
+            $nbJours = filter_var($jours, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 60]]);
+            if ($nbJours === false) {
+                respond(['success' => false, 'message' => 'Le nombre de jours doit être un entier entre 1 et 60.'], 400);
+            }
+            $prixTotal = (float) $tarif['prix'] * $nbJours;
+        }
+    }
+
     // Requête préparée : protège contre l'injection SQL
     $stmt = $pdo->prepare(
-        'INSERT INTO reservations (user_id, name, email, animal, animal_type, notes, created_at)
-         VALUES (:user_id, :name, :email, :animal, :animal_type, :notes, NOW())'
+        'INSERT INTO reservations (user_id, name, email, animal, animal_type, notes, tarif_code, nb_jours, prix_total, created_at)
+         VALUES (:user_id, :name, :email, :animal, :animal_type, :notes, :tarif_code, :nb_jours, :prix_total, NOW())'
     );
 
     $stmt->execute([
@@ -62,11 +91,15 @@ try {
         ':animal' => $animal,
         ':animal_type' => $animalType !== '' ? $animalType : null,
         ':notes' => $notes !== '' ? $notes : null,
+        ':tarif_code' => $service !== '' ? $service : null,
+        ':nb_jours' => $nbJours,
+        ':prix_total' => $prixTotal, // prix calculé par le serveur, pas par le navigateur
     ]);
 
     respond([
         'success' => true,
         'message' => 'Merci ' . $name . ' ! Votre demande pour ' . $animal . ' a bien été envoyée.',
+        'prix_total' => $prixTotal, // le front affiche ce prix officiel dans la confirmation
     ]);
 } catch (Throwable $e) {
     // Le détail de l'erreur va dans les logs du serveur, jamais dans la réponse
