@@ -1,0 +1,5 @@
+[
+  { "id": 1, "nom": "Léa", "animaux": ["chien"], "presentation": "Passionnée de balades, disponible en semaine." },
+  { "id": 2, "nom": "Hugo", "animaux": ["chat"], "presentation": "Visites à domicile calmes et régulières." },
+  { "id": 3, "nom": "Inès", "animaux": ["lapin", "chat"], "presentation": "À l'aise avec les petits animaux et les animaux craintifs." }
+]

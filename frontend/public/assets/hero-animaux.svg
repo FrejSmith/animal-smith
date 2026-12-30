@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+      <rect width="1400" height="900" fill="#3B7A57"/>
+      <circle cx="260" cy="120" r="220" fill="#6BA77D"/>
+      <circle cx="980" cy="80" r="260" fill="#2C5A42"/>
+      <circle cx="1050" cy="520" r="200" fill="#E3F0E8"/>
+      <circle cx="180" cy="580" r="180" fill="#F2F8F4"/>
+      <rect y="730" width="1400" height="170" fill="#E9F4ED"/>
+      <g transform="translate(0,0)">
+        <ellipse cx="530" cy="600" rx="130" ry="60" fill="#F3D8AE"/>
+        <ellipse cx="620" cy="550" rx="70" ry="60" fill="#F3D8AE"/>
+        <ellipse cx="500" cy="500" rx="80" ry="70" fill="#F3D8AE"/>
+        <polygon points="520,500 555,420 590,500" fill="#D9B583"/>
+        <ellipse cx="600" cy="700" rx="40" ry="55" fill="#C28940"/>
+        <ellipse cx="700" cy="700" rx="40" ry="55" fill="#C28940"/>
+        <ellipse cx="600" cy="530" rx="60" ry="60" fill="#F3D8AE"/>
+        <circle cx="620" cy="560" r="5" fill="#1B2420"/>
+        <circle cx="670" cy="560" r="5" fill="#1B2420"/>
+        <path d="M620 570 Q645 590 670 570" fill="none" stroke="#1B2420" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(0,0)">
+        <ellipse cx="1060" cy="640" rx="100" ry="50" fill="#F2E9D7"/>
+        <ellipse cx="1160" cy="600" rx="60" ry="50" fill="#F2E9D7"/>
+        <polygon points="1190,600 1225,510 1260,600" fill="#D9B583"/>
+        <polygon points="1065,600 1035,510 1000,600" fill="#D9B583"/>
+        <ellipse cx="1160" cy="640" rx="30" ry="25" fill="#F9E3BE"/>
+        <circle cx="1170" cy="645" r="5" fill="#1B2420"/>
+        <circle cx="1200" cy="645" r="5" fill="#1B2420"/>
+        <path d="M1170 660 Q1185 675 1200 660" fill="none" stroke="#1B2420" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(0,0)">
+        <ellipse cx="700" cy="700" rx="75" ry="45" fill="#F5F2EE"/>
+        <ellipse cx="770" cy="670" rx="50" ry="40" fill="#F5F2EE"/>
+        <polygon points="735,670 750,600 780,670" fill="#F5F2EE"/>
+        <polygon points="780,670 795,600 825,670" fill="#F5F2EE"/>
+        <circle cx="750" cy="700" r="4" fill="#1B2420"/>
+        <circle cx="800" cy="700" r="4" fill="#1B2420"/>
+        <path d="M750 710 Q775 735 800 710" fill="none" stroke="#1B2420" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <rect x="100" y="120" width="320" height="140" rx="30" fill="rgba(255,255,255,0.2)"/>
+      <rect x="930" y="140" width="330" height="140" rx="30" fill="rgba(255,255,255,0.2)"/>
+    </svg>
+    

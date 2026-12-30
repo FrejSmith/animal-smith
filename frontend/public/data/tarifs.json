@@ -1,0 +1,5 @@
+[
+  { "id": "visite", "nom": "Visite", "prix": 25, "unite": "par visite", "description": "Pour un contrôle, promenade courte et temps de jeu." },
+  { "id": "standard", "nom": "Garde standard", "prix": 45, "unite": "par jour", "description": "Pour un séjour de qualité, avec suivi quotidien." },
+  { "id": "weekend", "nom": "Garde week-end", "prix": 90, "unite": "forfait", "description": "Pour le week-end complet, avec soins et attention." }
+]

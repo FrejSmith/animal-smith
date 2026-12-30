@@ -1,0 +1,49 @@
+/* ---------- Ajouts du front Vue, chargés APRÈS site.css ---------- */
+
+/* Lien d'évitement : caché, visible au clavier */
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 8px; top: 8px; background: #fff; padding: .5rem 1rem; z-index: 1000; border-radius: 8px; }
+
+/* Focus visible partout (site.css retire l'outline des champs : on le remet) */
+:focus-visible,
+.form-group input:focus-visible,
+.form-group textarea:focus-visible,
+.form-group select:focus-visible { outline: 3px solid #b8860b; outline-offset: 2px; }
+
+/* Le titre reçoit le focus après un changement de page : pas de contour inutile */
+h1:focus { outline: none; }
+
+/* Formulaires des pages internes */
+.page-content form.contact-form { margin-top: 24px; }
+.prix-estime { grid-column: 1 / -1; font-size: 1.4rem; font-weight: 800; color: var(--green); margin: 0; }
+.actions-form { grid-column: 1 / -1; }
+
+/* Messages */
+.succes { background: var(--green-100); color: var(--green-900); border-radius: 14px; padding: 20px; margin-top: 24px; text-align: left; }
+.erreur { background: #fdecec; color: #8a1c1c; border-radius: 14px; padding: 14px 18px; margin-top: 16px; text-align: left; } /* contraste 8,1:1 */
+.erreur.full-width { margin-top: 0; }
+
+/* Boutons : état désactivé */
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Filtre des gardiens */
+.filtre { max-width: 320px; margin: 24px auto 0; text-align: left; }
+.petit { font-size: .9rem; color: var(--muted); }
+
+/* FAQ : questions en boutons accessibles */
+.faq-question { width: 100%; background: none; border: 0; padding: 0; text-align: left; font-weight: 700; font-size: 17px; color: var(--text); display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.faq-question i { color: var(--green); }
+.faq-reponse { margin-top: 10px; }
+.liste-faq { display: grid; gap: 14px; margin-top: 32px; text-align: left; }
+
+/* Menu mobile : bouton */
+.mobile-menu-button { background: none; border: 0; font-size: 24px; color: var(--text); min-width: 44px; min-height: 44px; }
+
+@media (max-width: 600px) {
+  .contact-form { grid-template-columns: 1fr; }
+  .info-grid, .pricing-grid { grid-template-columns: 1fr; }
+}
+
+/* Boutons des pages internes : même taille confortable que la maquette, cible ≥ 44 px */
+.actions-form .btn,
+.cta-row .btn { padding: 14px 26px; min-height: 44px; }

@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "nom": "Garde à domicile",
+    "description": "Votre animal reste dans son environnement naturel, avec une attention quotidienne et un suivi personnalisé.",
+    "icone": "fa-solid fa-house-chimney"
+  },
+  {
+    "id": 2,
+    "nom": "Promenade",
+    "description": "Promenades adaptées à son énergie, son niveau et ses besoins de socialisation.",
+    "icone": "fa-solid fa-person-walking"
+  },
+  {
+    "id": 3,
+    "nom": "Visite à domicile",
+    "description": "Visites régulières, alimentation, jeux et vérification du confort de votre compagnon.",
+    "icone": "fa-solid fa-cat"
+  },
+  {
+    "id": 4,
+    "nom": "Garde longue durée",
+    "description": "Solution adaptée aux absences prolongées avec un suivi fiable et rassurant.",
+    "icone": "fa-regular fa-calendar-days"
+  }
+]
