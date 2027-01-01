@@ -1,4 +1,5 @@
 <script setup>
+import BandeauPage from '../components/BandeauPage.vue'
 import { ref } from 'vue'
 import { envoyerVersApi } from '../services/api.js'
 
@@ -33,8 +34,7 @@ async function envoyer() {
 <template>
   <section class="page-main">
     <div class="container page-content">
-      <span class="section-label">CONTACT</span>
-      <h1>Parlons de votre animal</h1>
+      <BandeauPage label="CONTACT" titre="Parlons de votre animal" photo="/assets/photos/contact.jpg" cadrage="center 30%" />
       <p v-if="envoye" role="status" class="succes">{{ messageServeur }}</p>
       <form v-else class="contact-form" @submit.prevent="envoyer">
         <div class="form-group">

@@ -1,4 +1,5 @@
 <script setup>
+import BandeauPage from '../components/BandeauPage.vue'
 import { ref, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import { chargerTarifs } from '../services/api.js'
@@ -18,8 +19,7 @@ onMounted(async () => {
 <template>
   <section class="page-main">
     <div class="container page-content pricing-wrap">
-      <span class="section-label">NOS TARIFS</span>
-      <h1>Des prix clairs et transparents</h1>
+      <BandeauPage label="NOS TARIFS" titre="Des prix clairs et transparents" photo="/assets/photos/tarifs.jpg" cadrage="center 28%" />
       <p v-if="erreur" role="alert" class="erreur">{{ erreur }}</p>
       <div class="pricing-grid">
         <!-- La garde standard est mise en avant (classe "featured" de la maquette) -->

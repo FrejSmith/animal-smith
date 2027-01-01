@@ -1,5 +1,16 @@
 <script setup>
 import { RouterLink } from 'vue-router'
+import DiaporamaPhotos from '../components/DiaporamaPhotos.vue'
+
+// Photos du diaporama : texte alternatif et partie de la photo à garder visible
+const photos = [
+  { src: '/assets/photos/accueil.jpg', alt: 'Un grand chien se penche vers un chaton gris', cadrage: '55% 60%' },
+  { src: '/assets/photos/services.jpg', alt: 'Un chien roux et un chat tigré assis dans l\'herbe', cadrage: 'center 40%' },
+  { src: '/assets/photos/contact.jpg', alt: 'Un petit chien blond et un chaton dans les fleurs', cadrage: 'center' },
+  { src: '/assets/photos/gardiens.jpg', alt: 'Un chien blanc tape dans la main de son gardien', cadrage: 'center 40%' },
+  { src: '/assets/photos/tarifs.jpg', alt: 'Une personne caresse un chien et un chat sur le canapé', cadrage: '60% center' },
+  { src: '/assets/photos/faq.jpg', alt: 'Un lapin debout dans l\'herbe', cadrage: 'center 30%' },
+]
 
 // Les cartes de services sont dans un tableau : affichées avec v-for
 const services = [
@@ -31,7 +42,8 @@ const services = [
       </div>
 
       <div class="hero-image-wrapper">
-        <img src="/assets/hero-animaux.svg" alt="Un chien, un chat et un lapin" class="hero-image" />
+        <!-- Les photos défilent en boucle (composant DiaporamaPhotos) -->
+        <DiaporamaPhotos :photos="photos" />
         <div class="hero-image-overlay"></div>
         <div class="floating-card card-security">
           <div class="floating-icon green-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></div>
