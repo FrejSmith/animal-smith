@@ -21,6 +21,14 @@ ANIMALSMITH/
 Le front Vue envoie ses formulaires (réservation, contact) à l'API PHP en JSON.
 Les pages services, tarifs et gardiens lisent encore `frontend/public/data/*.json`.
 
+## Base de données
+
+- `database/schema.sql` : création complète (base neuve).
+- `database/migrations/001_prix_reservation.sql` puis `002_tables_uml.sql` : à exécuter une fois,
+  dans l'ordre, sur une base déjà créée avant ces changements (phpMyAdmin > SQL).
+- `database/mcd_mocodo.txt` : le MCD au format Mocodo (à coller sur mocodo.net).
+- Les prix sont dans la table `tarifs` : l'API recalcule le prix de chaque réservation côté serveur.
+
 ## Lancer le projet en local
 
 1. **Back-end** (dans le dossier `ANIMALSMITH`) :
@@ -43,6 +51,14 @@ Les pages services, tarifs et gardiens lisent encore `frontend/public/data/*.jso
 1. Ouvrir http://localhost:5173/reservation, remplir le formulaire, envoyer.
 2. Le message de confirmation vient de l'API PHP.
 3. Ouvrir phpMyAdmin → base `animal_smith` → table `reservations` : la ligne est enregistrée.
+
+## Tests et intégration continue
+
+- Tests unitaires du front (Vitest) : `cd frontend && npm install && npm test`
+  - `tests/prix.test.js` : calcul du prix indicatif (jours, forfait, valeurs invalides)
+  - `tests/gardiens.test.js` : filtre des gardiens par espèce
+- CI GitHub Actions (`.github/workflows/ci.yml`) : à chaque push ou pull request sur main/develop,
+  tests + build du front et vérification de la syntaxe PHP.
 
 ## Sécurité en place
 

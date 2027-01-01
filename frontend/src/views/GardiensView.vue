@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import GardienCard from '../components/GardienCard.vue'
+import { filtrerGardiens } from '../utils/gardiens.js'
 
 const gardiens = ref([])
 const erreur = ref('') // message si le chargement échoue
@@ -17,10 +18,7 @@ onMounted(async () => {
 })
 
 // liste filtrée : se recalcule toute seule quand "filtre" change
-const gardiensAffiches = computed(() => {
-  if (filtre.value === 'tous') return gardiens.value
-  return gardiens.value.filter((g) => g.animaux.includes(filtre.value))
-})
+const gardiensAffiches = computed(() => filtrerGardiens(gardiens.value, filtre.value))
 </script>
 
 <template>
