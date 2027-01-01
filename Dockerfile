@@ -1,26 +1,22 @@
-# Pull the Apache PHP latest offical image from Docker Hub.
-FROM php:apache
-# Enable Apache URL Rewriting.
-RUN a2enmod rewrite
-# Configure PHP...
-# 1 # Add (or duplicate thus override) some directives to the php.ini-development file.
-ARG iniFile="/usr/local/etc/php/php.ini-development"
-RUN echo ';@Override' >> "$iniFile"
-RUN echo 'post_max_size = 50M' >> "$iniFile"
-RUN echo 'upload_max_filesize = 50M' >> "$iniFile"
-RUN echo 'date.timezone ="UTC"' >> "$iniFile"
-# 2 # Set the php.ini-development file as actual php.ini file.
-RUN cp "$iniFile" /usr/local/etc/php/conf.d/php.ini
-# 3 # Install some needed PHP extensions...
-# 3-1 # Update Linux packages from the default distribution repository.
-RUN apt-get update
-# 3-2 # Add the requested packages ("dev" version to be properly installed) to Linux...
-# 3-2-1 # Requested by gd.
-RUN apt-get install -y libfreetype-dev libjpeg62-turbo-dev libpng-dev libwebp-dev libzip-dev
-# 3-2-2 # Requested by intl.
-RUN apt-get install -y libicu-dev
-# 3-3 # Install the PHP Core extensions (already compiled as listed by the command "php -m").
-RUN  docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp	\
-	&& docker-php-ext-install exif ftp gd intl pdo pdo_mysql zip
-# 3-4 # Install the PECL (PHP Extension Community Library) extensions.
-RUN pecl install xdebug && docker-php-ext-enable xdebug
+FROM php:8.2-apache
+
+# Seule extension utile à l'API : pdo_mysql (aucun paquet apt à installer)
+RUN docker-php-ext-install pdo_mysql \
+    && a2enmod rewrite \
+    && sed -i 's/Listen 80$/Listen 8080/' /etc/apache2/ports.conf \
+    && sed -i 's/<VirtualHost \*:80>/<VirtualHost *:8080>/' /etc/apache2/sites-available/000-default.conf
+
+WORKDIR /var/www/html
+
+# On copie seulement ce dont le serveur a besoin, jamais tout le dossier :
+# ainsi un fichier .env, le dossier .git ou une clé ne peuvent pas finir dans l'image.
+COPY api/ ./api/
+COPY assets/ ./assets/
+COPY index.php about.php services.php pricing.php faq.php contact.php reservation.php ./
+COPY login.php logout.php register.php dashboard.php admin.php admin_login.php ./
+COPY index.html main.js styles.css ./
+
+# Le serveur tourne avec l'utilisateur www-data, pas root : port 8080 (un port < 1024 exige root)
+USER www-data
+
+EXPOSE 8080

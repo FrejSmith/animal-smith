@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm ci            # installe exactement les versions du package-lock.json
+      - run: npm ci --ignore-scripts   # versions exactes du package-lock.json, sans exécuter les scripts des paquets
       - run: npm test          # tests unitaires Vitest
       - run: npm run build     # le site doit se construire sans erreur
 
