@@ -174,3 +174,46 @@ h1:focus { outline: none; }
 @media (max-width: 600px) {
   .hero-image-wrapper { margin: 0 -15px; }
 }
+
+/* ---------- Bande de photos avant le footer ---------- */
+.bande-photos { padding: 56px 0 64px; }
+.bande-entete {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 24px;
+}
+.bande-entete h2 { margin: 8px 0 0; }
+.bande-bouton { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+.bande-fenetre { overflow: hidden; }
+.bande-piste {
+  display: flex; gap: 16px; width: max-content;
+  margin: 0; padding: 0 16px 0 0; list-style: none;
+  animation: bande-defile 45s linear infinite;
+}
+.bande-piste img {
+  display: block; height: 220px; width: auto;
+  border-radius: 16px; object-fit: cover;
+}
+.bande-piste.en-pause,
+.bande-fenetre:hover .bande-piste,
+.bande-photos:focus-within .bande-piste { animation-play-state: paused; }
+@keyframes bande-defile { to { transform: translateX(-50%); } }
+@media (max-width: 600px) {
+  .bande-piste img { height: 160px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bande-piste { animation: none; }
+  .bande-fenetre { overflow-x: auto; }
+  .bande-bouton { display: none; }
+}
+
+/* ---------- Mon compte : lien du header et formulaires ---------- */
+.header-actions { display: flex; align-items: center; gap: 20px; }
+.account-button { min-height: 44px; padding: 0 6px; border-radius: 10px; text-decoration: none; }
+.account-button:hover { color: var(--green); }
+.compte-form { max-width: 480px; margin: 0 auto; grid-template-columns: 1fr; text-align: left; }
+.compte-form small { display: block; margin-top: 6px; font-size: 13px; color: var(--ink-700); }
+.compte-form .texte-erreur { color: #8a1c1c; } /* contraste 8,1:1 */
+.nav-compte { display: none; }
+@media (max-width: 850px) {
+  .nav-compte { display: block; } /* dans le menu burger, à la place du bonhomme */
+}

@@ -43,6 +43,7 @@ function sendCorsHeaders(): void
     header('Access-Control-Allow-Origin: ' . $allowedOrigin);
     header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
     header('Access-Control-Allow-Headers: Content-Type');
+    header('Access-Control-Allow-Credentials: true'); // cookie de session envoyé par le front Vue
     header('Vary: Origin');
 }
 
