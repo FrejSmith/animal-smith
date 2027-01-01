@@ -1,4 +1,5 @@
 <script setup>
+import BandeauPage from '../components/BandeauPage.vue'
 import { ref, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 
@@ -20,8 +21,7 @@ onMounted(async () => {
 <template>
   <section class="page-main">
     <div class="container page-content">
-      <span class="section-label">NOS SERVICES</span>
-      <h1>Des soins pensés pour chaque animal</h1>
+      <BandeauPage label="NOS SERVICES" titre="Des soins pensés pour chaque animal" photo="/assets/photos/services.jpg" cadrage="center 25%" />
       <p v-if="erreur" role="alert" class="erreur">{{ erreur }}</p>
       <div class="info-grid">
         <article v-for="service in services" :key="service.id" class="info-card">

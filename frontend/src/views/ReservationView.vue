@@ -1,4 +1,5 @@
 <script setup>
+import BandeauPage from '../components/BandeauPage.vue'
 import { ref, computed, onMounted } from 'vue'
 import { envoyerVersApi, chargerTarifs } from '../services/api.js'
 import { calculerPrix } from '../utils/prix.js'
@@ -68,8 +69,7 @@ async function envoyer() {
 <template>
   <section class="page-main">
     <div class="container page-content">
-      <span class="section-label">RÉSERVATION</span>
-      <h1>Réserver une garde</h1>
+      <BandeauPage label="RÉSERVATION" titre="Réserver une garde" photo="/assets/photos/reservation.jpg" />
       <p v-if="erreur" role="alert" class="erreur">{{ erreur }}</p>
 
       <div v-if="envoye" role="status" class="succes">

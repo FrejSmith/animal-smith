@@ -47,3 +47,64 @@ h1:focus { outline: none; }
 /* Boutons des pages internes : même taille confortable que la maquette, cible ≥ 44 px */
 .actions-form .btn,
 .cta-row .btn { padding: 14px 26px; min-height: 44px; }
+
+
+/* ---------- Photos de fond ----------
+   Les photos sont dans public/assets/photos. Un voile vert (78 %) passe au-dessus :
+   le texte blanc garde un contraste d'au moins 5,8:1, même sur une photo très claire.
+   Si une photo manque, le bandeau reste vert : la page reste lisible. */
+.bandeau-page {
+  position: relative;
+  margin-bottom: 36px;
+  padding: 56px 24px;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(rgba(31, 66, 48, 0.78), rgba(31, 66, 48, 0.78)),
+    var(--photo, none) var(--cadrage, center) / cover no-repeat,
+    var(--green-700);
+  color: #fff;
+  text-align: center;
+}
+.bandeau-page .section-label { color: #fff; }
+.bandeau-page h1 { color: #fff; margin: 12px 0 0; }
+.bandeau-page .bandeau-texte { max-width: 620px; margin: 14px auto 0; color: #fff; }
+
+
+@media (max-width: 600px) {
+  .bandeau-page { padding: 40px 18px; margin-bottom: 24px; }
+}
+
+/* ---------- Diaporama de l'accueil ---------- */
+.diaporama { position: absolute; inset: 0; }
+.diaporama-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0; transition: opacity 1s ease;
+}
+.diaporama-photo.active { opacity: 1; }
+.hero-image-overlay, .floating-card { z-index: 2; }
+.diaporama-commandes {
+  position: absolute; left: 16px; bottom: 16px; z-index: 3;
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 10px; border-radius: 999px; background: rgba(27, 36, 32, 0.75);
+}
+.diaporama-btn {
+  width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: transparent; color: #fff; font-size: 16px; cursor: pointer;
+}
+.diaporama-btn:hover { background: rgba(255, 255, 255, 0.15); }
+.diaporama-points { display: flex; gap: 2px; }
+.diaporama-point {
+  width: 24px; height: 44px; border: 0; background: transparent; cursor: pointer; position: relative;
+}
+.diaporama-point::after {
+  content: ''; position: absolute; left: 7px; top: 17px; width: 10px; height: 10px;
+  border-radius: 50%; background: rgba(255, 255, 255, 0.5);
+}
+.diaporama-point.active::after { background: #fff; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .diaporama-photo { transition: none; }
+}

@@ -1,4 +1,5 @@
 <script setup>
+import BandeauPage from '../components/BandeauPage.vue'
 import { ref } from 'vue'
 
 const questions = [
@@ -17,8 +18,7 @@ function basculer(index) {
 <template>
   <section class="page-main">
     <div class="container page-content">
-      <span class="section-label">FAQ</span>
-      <h1>Questions fréquentes</h1>
+      <BandeauPage label="FAQ" titre="Questions fréquentes" photo="/assets/photos/faq.jpg" cadrage="center 24%" />
       <div class="liste-faq">
         <div v-for="(item, index) in questions" :key="index" class="info-card">
           <h2>
