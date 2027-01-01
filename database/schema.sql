@@ -1,3 +1,5 @@
+-- Les accents (é, è, à) sont envoyés en UTF-8 : évite les « aprÃ¨s »
+SET NAMES utf8mb4;
 CREATE DATABASE IF NOT EXISTS animal_smith;
 USE animal_smith;
 

@@ -54,3 +54,23 @@ export async function lireDepuisApi(fichier) {
   }
   return { statut: reponse.status, ...resultat }
 }
+
+// Envoi d'un formulaire avec fichier (multipart), ex. la photo publiée par le gardien.
+// On ne fixe PAS le Content-Type : le navigateur l'écrit lui-même avec la bonne « boundary ».
+export async function envoyerFichierVersApi(fichier, formData) {
+  const reponse = await fetch(`${BASE_URL}/api/${fichier}.php`, {
+    method: 'POST',
+    credentials: 'include',
+    body: formData,
+  })
+  let resultat = {}
+  try {
+    resultat = await reponse.json()
+  } catch {
+    throw new Error('Réponse du serveur illisible.')
+  }
+  if (!reponse.ok || !resultat.success) {
+    throw new Error(resultat.message || 'Une erreur est survenue.')
+  }
+  return resultat
+}

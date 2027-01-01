@@ -24,7 +24,8 @@ async function connecter() {
     })
     succes.value = resultat.message
     motDePasse.value = '' // on ne garde jamais le mot de passe en mémoire
-    router.push('/mon-espace') // la session est ouverte : direction l'espace client
+    // La session est ouverte : le gardien va dans son espace, le client dans le sien
+    router.push(resultat.role === 'gardien' ? '/espace-gardien' : '/mon-espace')
   } catch (e) {
     erreur.value = e.message === 'Réponse du serveur illisible.'
       ? "La connexion n'est pas encore disponible sur le site en ligne : l'API sera bientôt déployée."

@@ -1,3 +1,5 @@
+-- Les accents (é, è, à) sont envoyés en UTF-8 : évite les « aprÃ¨s »
+SET NAMES utf8mb4;
 -- Migration 003 : demandes de réinitialisation du mot de passe (cas d'utilisation « Demander un nouveau mot de passe »).
 -- À exécuter UNE fois sur une base déjà créée, APRÈS 001 et 002 (phpMyAdmin > onglet SQL).
 -- Le jeton n'est jamais stocké en clair : seulement son empreinte SHA-256.

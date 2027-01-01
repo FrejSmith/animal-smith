@@ -104,7 +104,7 @@ try {
         $_SESSION['user_role'] = $user['role'];
 
         if ($isAjax) {
-            respond(['success' => true, 'redirect' => 'dashboard.php', 'message' => 'Connexion réussie.']);
+            respond(['success' => true, 'redirect' => 'dashboard.php', 'message' => 'Connexion réussie.', 'role' => $user['role']]);
         }
 
         if ($user['role'] === 'admin') {

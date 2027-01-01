@@ -60,3 +60,7 @@ async function changer() {
     </div>
   </section>
 </template>
+
+<style scoped>
+.succes .btn { padding: 12px 22px; min-height: 44px; text-decoration: none; }
+</style>

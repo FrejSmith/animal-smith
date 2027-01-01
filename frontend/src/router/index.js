@@ -12,6 +12,7 @@ import InscriptionView from '../views/InscriptionView.vue'
 import MotDePasseOublieView from '../views/MotDePasseOublieView.vue'
 import ReinitialiserView from '../views/ReinitialiserView.vue'
 import MonEspaceView from '../views/MonEspaceView.vue'
+import EspaceGardienView from '../views/EspaceGardienView.vue'
 
 // meta.titre : le titre de l'onglet de chaque page (accessibilité, RGAA 8.6)
 const routes = [
@@ -27,6 +28,7 @@ const routes = [
   { path: '/mot-de-passe-oublie', component: MotDePasseOublieView, meta: { titre: 'Mot de passe oublié' } },
   { path: '/reinitialiser', component: ReinitialiserView, meta: { titre: 'Nouveau mot de passe' } },
   { path: '/mon-espace', component: MonEspaceView, meta: { titre: 'Mon espace' } },
+  { path: '/espace-gardien', component: EspaceGardienView, meta: { titre: 'Espace gardien' } },
 ]
 
 const router = createRouter({

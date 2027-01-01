@@ -1,3 +1,5 @@
+-- Les accents (é, è, à) sont envoyés en UTF-8 : évite les « aprÃ¨s »
+SET NAMES utf8mb4;
 -- DÉMONSTRATION de l'espace client (à lancer dans phpMyAdmin > onglet SQL, en local seulement).
 -- 1. Créez d'abord votre compte sur http://localhost:5173/inscription
 -- 2. Remplacez l'adresse ci-dessous par celle de votre compte, puis exécutez.
