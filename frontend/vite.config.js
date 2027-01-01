@@ -8,6 +8,8 @@ export default defineConfig({
     // Pour le navigateur, le front et l'API ont la même adresse : pas de problème de CORS.
     proxy: {
       '/api': 'http://localhost:8000',
+      // Photos publiées par les gardiens (stockées par l'API dans uploads/)
+      '/uploads': 'http://localhost:8000',
     },
   },
 })

@@ -1,3 +1,5 @@
+-- Les accents (é, è, à) sont envoyés en UTF-8 : évite les « aprÃ¨s »
+SET NAMES utf8mb4;
 -- Migration : à exécuter UNE fois sur une base déjà créée (phpMyAdmin > onglet SQL).
 -- Une base neuve n'en a pas besoin : schema.sql contient déjà tout cela.
 

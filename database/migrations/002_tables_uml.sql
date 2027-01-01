@@ -1,3 +1,5 @@
+-- Les accents (é, è, à) sont envoyés en UTF-8 : évite les « aprÃ¨s »
+SET NAMES utf8mb4;
 -- Migration 002 : tables issues des cas d'utilisation UML.
 -- À exécuter UNE fois sur une base déjà créée, APRÈS 001 (phpMyAdmin > onglet SQL).
 

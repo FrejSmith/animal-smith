@@ -2,3 +2,5 @@
 .DS_Store
 frontend/node_modules
 frontend/dist
+# Photos envoyées par les gardiens : contenu des utilisateurs, jamais dans Git
+uploads/

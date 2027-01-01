@@ -21,6 +21,11 @@ onMounted(async () => {
       return
     }
     if (!resultat.success) throw new Error(resultat.message)
+    // Un gardien n'a pas d'animaux à suivre : « Mon compte » l'emmène dans son espace gardien
+    if (resultat.utilisateur.role === 'gardien') {
+      router.replace('/espace-gardien')
+      return
+    }
     utilisateur.value = resultat.utilisateur
     reservations.value = resultat.reservations
     nouvelles.value = resultat.nouvelles
@@ -50,7 +55,7 @@ async function deconnecter() {
           <div>
             <span class="section-label">MON ESPACE</span>
             <h1>Bonjour {{ utilisateur.name }}</h1>
-            <p class="petit">{{ utilisateur.email }} · client depuis le {{ formaterDate(utilisateur.created_at) }}</p>
+            <p class="petit">{{ utilisateur.email }} · inscrit depuis le {{ formaterDate(utilisateur.created_at) }}</p>
           </div>
           <div class="espace-actions">
             <RouterLink to="/reservation" class="btn btn-primary">Réserver une garde</RouterLink>
@@ -101,6 +106,7 @@ async function deconnecter() {
 </template>
 
 <style scoped>
+.espace-actions .btn { padding: 12px 22px; min-height: 44px; text-decoration: none; }
 .espace-entete { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; text-align: left; }
 .espace-entete h1 { margin: 8px 0 4px; }
 .espace-actions { display: flex; gap: 12px; flex-wrap: wrap; }
