@@ -41,3 +41,16 @@ export async function chargerTarifs() {
     return await secours.json()
   }
 }
+
+// Lecture (GET) d'une route de l'API avec le cookie de session, ex. lireDepuisApi('moi')
+// Renvoie aussi le code HTTP : 401 = l'utilisateur n'est pas connecté.
+export async function lireDepuisApi(fichier) {
+  const reponse = await fetch(`${BASE_URL}/api/${fichier}.php`, { credentials: 'include' })
+  let resultat = {}
+  try {
+    resultat = await reponse.json()
+  } catch {
+    throw new Error('Réponse du serveur illisible.')
+  }
+  return { statut: reponse.status, ...resultat }
+}

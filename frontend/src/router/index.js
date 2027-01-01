@@ -7,6 +7,11 @@ import GardiensView from '../views/GardiensView.vue'
 import FaqView from '../views/FaqView.vue'
 import ContactView from '../views/ContactView.vue'
 import ReservationView from '../views/ReservationView.vue'
+import ConnexionView from '../views/ConnexionView.vue'
+import InscriptionView from '../views/InscriptionView.vue'
+import MotDePasseOublieView from '../views/MotDePasseOublieView.vue'
+import ReinitialiserView from '../views/ReinitialiserView.vue'
+import MonEspaceView from '../views/MonEspaceView.vue'
 
 // meta.titre : le titre de l'onglet de chaque page (accessibilité, RGAA 8.6)
 const routes = [
@@ -17,6 +22,11 @@ const routes = [
   { path: '/faq', component: FaqView, meta: { titre: 'Questions fréquentes' } },
   { path: '/contact', component: ContactView, meta: { titre: 'Contact' } },
   { path: '/reservation', component: ReservationView, meta: { titre: 'Réserver une garde' } },
+  { path: '/connexion', component: ConnexionView, meta: { titre: 'Se connecter' } },
+  { path: '/inscription', component: InscriptionView, meta: { titre: 'Créer un compte' } },
+  { path: '/mot-de-passe-oublie', component: MotDePasseOublieView, meta: { titre: 'Mot de passe oublié' } },
+  { path: '/reinitialiser', component: ReinitialiserView, meta: { titre: 'Nouveau mot de passe' } },
+  { path: '/mon-espace', component: MonEspaceView, meta: { titre: 'Mon espace' } },
 ]
 
 const router = createRouter({

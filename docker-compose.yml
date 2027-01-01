@@ -34,6 +34,8 @@ services:
       DB_PASS: root
       # Adresse du front Vue autorisée par le CORS de l'API
       FRONT_URL: http://localhost:5173
+      # Mode développement : le lien « mot de passe oublié » est affiché (pas de serveur mail en local)
+      APP_ENV: dev
 
   phpmyadmin:
     image: phpmyadmin/phpmyadmin

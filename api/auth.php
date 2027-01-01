@@ -1,13 +1,24 @@
 <?php
 
 require __DIR__ . '/config.php';
+handlePreflight();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     respond(['success' => false, 'message' => 'Méthode non autorisée.'], 405);
 }
 
-$action = $_POST['action'] ?? '';
+// Deux façons d'appeler l'API : formulaire HTML des pages PHP ($_POST),
+// ou JSON envoyé par le front Vue (fetch). Dans les deux cas, on lit $input.
+$input = $_POST;
 $isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest';
+if (empty($input)) {
+    $json = json_decode((string) file_get_contents('php://input'), true);
+    if (is_array($json)) {
+        $input = $json;
+        $isAjax = true; // le front Vue attend une réponse JSON
+    }
+}
+$action = $input['action'] ?? '';
 
 function redirectWithMessage(string $target, string $message): void
 {
@@ -19,10 +30,10 @@ try {
     $pdo = getDbConnection();
 
     if ($action === 'register') {
-        $name = trim((string) ($_POST['name'] ?? ''));
-        $email = strtolower(trim((string) ($_POST['email'] ?? '')));
-        $password = (string) ($_POST['password'] ?? '');
-        $confirmPassword = (string) ($_POST['confirmPassword'] ?? '');
+        $name = trim((string) ($input['name'] ?? ''));
+        $email = strtolower(trim((string) ($input['email'] ?? '')));
+        $password = (string) ($input['password'] ?? '');
+        $confirmPassword = (string) ($input['confirmPassword'] ?? '');
 
         if ($name === '' || $email === '' || $password === '' || $confirmPassword === '') {
             throw new InvalidArgumentException('Veuillez remplir tous les champs.');
@@ -71,8 +82,8 @@ try {
     }
 
     if ($action === 'login') {
-        $email = strtolower(trim((string) ($_POST['email'] ?? '')));
-        $password = (string) ($_POST['password'] ?? '');
+        $email = strtolower(trim((string) ($input['email'] ?? '')));
+        $password = (string) ($input['password'] ?? '');
 
         if ($email === '' || $password === '') {
             throw new InvalidArgumentException('Veuillez remplir tous les champs.');
@@ -104,8 +115,8 @@ try {
     }
 
     if ($action === 'admin_login') {
-        $email = strtolower(trim((string) ($_POST['email'] ?? '')));
-        $password = (string) ($_POST['password'] ?? '');
+        $email = strtolower(trim((string) ($input['email'] ?? '')));
+        $password = (string) ($input['password'] ?? '');
 
         if ($email === '' || $password === '') {
             throw new InvalidArgumentException('Veuillez remplir tous les champs.');
@@ -130,6 +141,68 @@ try {
         }
 
         redirectWithMessage('../admin.php', 'Connexion admin réussie.');
+    }
+
+    // Mot de passe oublié : on crée un jeton à usage unique, valable 1 heure.
+    // La réponse est TOUJOURS la même, que l'adresse existe ou non :
+    // un attaquant ne peut pas savoir quels e-mails ont un compte.
+    if ($action === 'forgot') {
+        $email = strtolower(trim((string) ($input['email'] ?? '')));
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            throw new InvalidArgumentException('Adresse email invalide.');
+        }
+        $reponse = ['success' => true, 'message' => 'Si un compte existe pour cette adresse, un e-mail de réinitialisation vient d\'être envoyé.'];
+
+        $stmt = $pdo->prepare('SELECT id FROM users WHERE email = :email AND is_active = 1 LIMIT 1');
+        $stmt->execute([':email' => $email]);
+        $user = $stmt->fetch();
+
+        if ($user) {
+            $jeton = bin2hex(random_bytes(32)); // 64 caractères aléatoires, imprévisibles
+            $pdo->prepare('DELETE FROM password_resets WHERE user_id = :id')->execute([':id' => $user['id']]);
+            $pdo->prepare('INSERT INTO password_resets (user_id, token_hash, expires_at) VALUES (:id, :hash, DATE_ADD(NOW(), INTERVAL 1 HOUR))')
+                ->execute([':id' => $user['id'], ':hash' => hash('sha256', $jeton)]);
+
+            $lien = (getenv('FRONT_URL') ?: 'http://localhost:5173') . '/reinitialiser?token=' . $jeton;
+            // En production, on enverrait ce lien par e-mail (PHPMailer + SMTP).
+            // En développement, il n'y a pas de serveur mail : on le renvoie pour pouvoir tester.
+            if (getenv('APP_ENV') === 'dev') {
+                $reponse['lien_dev'] = $lien;
+            }
+        }
+        respond($reponse);
+    }
+
+    // Nouveau mot de passe : le jeton doit exister, ne pas être expiré ni déjà utilisé
+    if ($action === 'reset') {
+        $jeton = (string) ($input['token'] ?? '');
+        $password = (string) ($input['password'] ?? '');
+        $confirmPassword = (string) ($input['confirmPassword'] ?? '');
+
+        if (!preg_match('/^[a-f0-9]{64}$/', $jeton)) {
+            throw new InvalidArgumentException('Lien de réinitialisation invalide.');
+        }
+        if ($password !== $confirmPassword) {
+            throw new InvalidArgumentException('Les mots de passe ne correspondent pas.');
+        }
+        if (strlen($password) < 12) {
+            throw new InvalidArgumentException('Le mot de passe doit contenir au moins 12 caractères.');
+        }
+
+        $stmt = $pdo->prepare('SELECT id, user_id FROM password_resets WHERE token_hash = :hash AND used_at IS NULL AND expires_at > NOW() LIMIT 1');
+        $stmt->execute([':hash' => hash('sha256', $jeton)]);
+        $demande = $stmt->fetch();
+        if (!$demande) {
+            throw new InvalidArgumentException('Ce lien a expiré ou a déjà été utilisé. Faites une nouvelle demande.');
+        }
+
+        $pdo->beginTransaction(); // les deux écritures réussissent ensemble, ou aucune
+        $pdo->prepare('UPDATE users SET password = :password WHERE id = :id')
+            ->execute([':password' => password_hash($password, PASSWORD_DEFAULT), ':id' => $demande['user_id']]);
+        $pdo->prepare('UPDATE password_resets SET used_at = NOW() WHERE id = :id')->execute([':id' => $demande['id']]);
+        $pdo->commit();
+
+        respond(['success' => true, 'message' => 'Mot de passe modifié. Vous pouvez vous connecter.']);
     }
 
     if ($action === 'logout') {

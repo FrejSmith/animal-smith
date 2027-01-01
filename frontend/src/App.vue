@@ -1,4 +1,5 @@
 <script setup>
+import BandePhotos from './components/BandePhotos.vue'
 import { ref, watch } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 
@@ -46,9 +47,16 @@ watch(() => route.fullPath, () => {
         >
           {{ lien.texte }}
         </RouterLink>
+        <!-- Sur mobile, le bonhomme du header est masqué : le lien passe dans le menu -->
+        <RouterLink to="/mon-espace" class="nav-link nav-compte" exact-active-class="active">Mon compte</RouterLink>
       </nav>
 
       <div class="header-actions">
+        <!-- Bonhomme de la maquette : accès à la connexion et à l'inscription -->
+        <RouterLink to="/mon-espace" class="account-button" aria-label="Mon compte : mon espace, connexion ou création de compte">
+          <i class="fa-regular fa-user" aria-hidden="true"></i>
+          <span>Mon compte</span>
+        </RouterLink>
         <RouterLink to="/reservation" class="btn btn-primary header-booking">
           <i class="fa-regular fa-calendar" aria-hidden="true"></i>
           Réserver maintenant
@@ -70,6 +78,9 @@ watch(() => route.fullPath, () => {
   </header>
 
   <main id="contenu"><RouterView /></main>
+
+  <!-- Bande de photos qui défile, juste avant le footer -->
+  <BandePhotos />
 
   <footer class="footer">
     <div class="container footer-container">
