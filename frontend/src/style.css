@@ -108,3 +108,69 @@ h1:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   .diaporama-photo { transition: none; }
 }
+
+/* ---------- Accueil conforme à la maquette : fond beige grisé ----------
+   Contrastes calculés : titre #1B2420 sur #F3F1EB = 14,1:1 ; texte #3C4740 = 8,6:1 ;
+   « vos animaux » en vert #3B7A57 = 4,5:1 (grand texte : 3:1 suffit). */
+.hero {
+  background: var(--surface-2);
+  border: 1px solid #e6e2d8;
+}
+.hero h1 { color: var(--ink-900); }
+.hero h1 span { color: var(--green-600); }
+.hero-description { color: var(--ink-700); }
+.hero .btn-outline { background: #fff; color: var(--ink-900); border-color: #d6dbd8; }
+.hero .btn-outline:hover { border-color: var(--green); color: var(--green); }
+/* Le voile de la photo passe du vert au beige : la photo se fond dans le fond */
+.hero-image-overlay {
+  background: linear-gradient(90deg, rgba(243, 241, 235, 0.9), rgba(243, 241, 235, 0) 30%);
+}
+
+/* Photo de l'accueil : un cadre arrondi posé dans le fond beige, sans voile.
+   La photo garde ses couleurs et son contraste d'origine. */
+.hero-image-overlay { display: none; }
+.hero-image-wrapper {
+  margin: 20px 20px 20px 0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(27, 36, 32, 0.12);
+}
+@media (max-width: 850px) {
+  .hero-image-wrapper { margin: 0 16px 16px; }
+}
+
+/* Photo de l'accueil fondue dans le décor : pas de cadre, pas d'arrondi, pas d'ombre.
+   Seuls les bords de la photo s'effacent (masque) ; le centre garde ses couleurs
+   et son contraste, sans aucun voile par-dessus. */
+.hero { border: 0; }
+.hero-image-overlay { display: none; }
+.hero-image-wrapper { margin: 0; border-radius: 0; box-shadow: none; }
+.diaporama-photo {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 16%, #000 86%, transparent 100%);
+}
+@media (max-width: 850px) {
+  /* Sur mobile, la photo est sous le texte : on efface le haut et le bas */
+  .diaporama-photo {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 88%, transparent 100%);
+  }
+}
+
+/* Photo de l'accueil, nette et sans effet : ni voile, ni fondu, ni cadre.
+   Elle va jusqu'au bord droit du bandeau, dont l'arrondi la découpe :
+   aucune bordure ni bande de couleur ne se voit. */
+.hero { border: 0; }
+.hero-image-overlay { display: none; }
+.diaporama-photo { -webkit-mask-image: none; mask-image: none; }
+.hero-image-wrapper {
+  margin: 0 calc(-1 * max(32px, (100vw - 1320px) / 2)) 0 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+@media (max-width: 850px) {
+  .hero-image-wrapper { margin: 0 -32px; }
+}
+@media (max-width: 600px) {
+  .hero-image-wrapper { margin: 0 -15px; }
+}
