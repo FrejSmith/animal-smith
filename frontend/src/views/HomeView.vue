@@ -2,13 +2,12 @@
 import { RouterLink } from 'vue-router'
 import DiaporamaPhotos from '../components/DiaporamaPhotos.vue'
 
-// Photos du diaporama : texte alternatif et partie de la photo à garder visible
+// Photos du diaporama : texte alternatif et partie de la photo à garder visible.
+// Pour ajouter une photo : la déposer dans public/assets/photos, puis ajouter une ligne ici.
+// Seules des photos libres de droits (Unsplash, Pexels, Pixabay) sont publiées.
 const photos = [
   { src: '/assets/photos/accueil.jpg', alt: 'Un grand chien se penche vers un chaton gris', cadrage: '55% 60%' },
-  { src: '/assets/photos/services.jpg', alt: 'Un chien roux et un chat tigré assis dans l\'herbe', cadrage: 'center 40%' },
   { src: '/assets/photos/contact.jpg', alt: 'Un petit chien blond et un chaton dans les fleurs', cadrage: 'center' },
-  { src: '/assets/photos/gardiens.jpg', alt: 'Un chien blanc tape dans la main de son gardien', cadrage: 'center 40%' },
-  { src: '/assets/photos/tarifs.jpg', alt: 'Une personne caresse un chien et un chat sur le canapé', cadrage: '60% center' },
   { src: '/assets/photos/faq.jpg', alt: 'Un lapin debout dans l\'herbe', cadrage: 'center 30%' },
 ]
 
