@@ -1,4 +1,5 @@
 <script setup>
+import BandeauPage from '../components/BandeauPage.vue'
 import { ref, computed, onMounted } from 'vue'
 import GardienCard from '../components/GardienCard.vue'
 import { filtrerGardiens } from '../utils/gardiens.js'
@@ -24,8 +25,7 @@ const gardiensAffiches = computed(() => filtrerGardiens(gardiens.value, filtre.v
 <template>
   <section class="page-main">
     <div class="container page-content">
-      <span class="section-label">NOS GARDIENS</span>
-      <h1>Nos gardiens</h1>
+      <BandeauPage label="NOS GARDIENS" titre="Nos gardiens" photo="/assets/photos/gardiens.jpg" cadrage="center 38%" />
       <p v-if="erreur" role="alert" class="erreur">{{ erreur }}</p>
       <div class="form-group filtre">
         <label for="filtre">Type d'animal</label>
