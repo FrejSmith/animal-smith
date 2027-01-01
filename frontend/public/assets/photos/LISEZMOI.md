@@ -12,6 +12,9 @@ Déposer ici 7 photos libres de droits (Unsplash ou Pexels), en JPG, 1600 px de 
 | contact.jpg | Contact | Un chien qui regarde l'objectif |
 | reservation.jpg | Réservation | Un chien à côté d'une valise |
 
+À remplacer par des photos libres de droits (les versions de test avaient le format des aperçus iStock, non publiables) :
+services.jpg, gardiens.jpg, tarifs.jpg. En attendant, leurs bandeaux restent verts.
+
 Crédits (nom du photographe et lien), à garder à jour :
 
 - accueil.jpg :
